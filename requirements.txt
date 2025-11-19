@@ -1,0 +1,5 @@
+# Runtime dependencies
+# 当前项目无运行时依赖
+
+# 安装开发依赖：
+# pip install -e .[dev]

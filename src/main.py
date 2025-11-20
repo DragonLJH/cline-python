@@ -1,12 +1,123 @@
 #!/usr/bin/env python3
 """
-主入口文件
+主入口文件 - MySQL 连接池测试和数据库初始化
 """
+
+import mysql.connector
+from mysql.connector import pooling, Error
+
+# 动态导入配置
+import sys
+import os
+sys.path.append(os.path.dirname(__file__))
+from config import get_database_config
+
+def create_connection_pool():
+    """创建 MySQL 连接池"""
+    try:
+        db_config = get_database_config()
+
+        # 提取连接池相关配置
+        pool_config = db_config.copy()
+        pool_name = pool_config.pop('pool_name')
+        pool_size = pool_config.pop('pool_size')
+
+        connection_pool = pooling.MySQLConnectionPool(
+            pool_name=pool_name,
+            pool_size=pool_size,
+            **pool_config
+        )
+
+        print("✓ MySQL 连接池创建成功")
+        return connection_pool
+    except Error as e:
+        print(f"✗ 创建连接池失败: {e}")
+        raise
+
+def mysql_connection_test(connection_pool):
+    """测试连接"""
+    try:
+        connection = connection_pool.get_connection()
+        if connection.is_connected():
+            print("✓ 连接测试成功")
+            # 获取服务器信息
+            cursor = connection.cursor()
+            cursor.execute("SELECT VERSION()")
+            version = cursor.fetchone()
+            print(f" MySQL 版本: {version[0]}")
+            cursor.close()
+        connection.close()
+        return True
+    except Error as e:
+        print(f"✗ 连接测试失败: {e}")
+        return False
+
+def create_schema(connection_pool):
+    """创建 tools schema"""
+    try:
+        connection = connection_pool.get_connection()
+        cursor = connection.cursor()
+
+        # 检查 schema 是否已存在
+        cursor.execute("SELECT SCHEMA_NAME FROM INFORMATION_SCHEMA.SCHEMATA WHERE SCHEMA_NAME = 'tools'")
+        result = cursor.fetchone()
+
+        if result:
+            print("schema 'tools' 已存在，省略创建")
+        else:
+            cursor.execute("CREATE SCHEMA `tools`")
+            print("✓ schema 'tools' 创建成功")
+
+        cursor.close()
+        connection.close()
+    except Error as e:
+        print(f"✗ 检查或创建 schema 失败: {e}")
+        raise
+
+def create_test_table(connection_pool):
+    """创建测试表"""
+    try:
+        connection = connection_pool.get_connection()
+        cursor = connection.cursor()
+
+        cursor.execute("USE `tools`")
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS `test_table` (
+                `id` INT AUTO_INCREMENT PRIMARY KEY,
+                `name` VARCHAR(100) NOT NULL,
+                `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            )
+        """)
+        print("✓ 测试表 'test_table' 创建成功")
+
+        cursor.close()
+        connection.close()
+    except Error as e:
+        print(f"✗ 创建测试表失败: {e}")
+        raise
 
 def main():
     """主函数"""
-    print("Hello, Cline Python!")
-    print("这是一个Python项目的示例代码。")
+    print("开始 MySQL 连接池测试和数据库初始化...")
+
+    try:
+        # 1. 创建连接池
+        pool = create_connection_pool()
+
+        # 2. 测试连接
+        if not mysql_connection_test(pool):
+            return
+
+        # 3. 创建 schema
+        create_schema(pool)
+
+        # 4. 创建测试表
+        create_test_table(pool)
+
+        print("\n✅ 所有步骤完成成功!")
+
+    except Exception as e:
+        print(f"\n❌ 执行失败: {e}")
 
 if __name__ == "__main__":
     main()

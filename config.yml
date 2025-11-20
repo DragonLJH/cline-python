@@ -1,0 +1,9 @@
+database:
+  host: localhost
+  port: 3307
+  user: root
+  password: ""
+  unix_socket: "/Users/longjinhuang/mysql_3307_data/mysql.sock"
+  database: information_schema
+  pool_name: mypool
+  pool_size: 5

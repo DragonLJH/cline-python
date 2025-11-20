@@ -11,7 +11,8 @@ from io import StringIO
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src'))
 
 from src.main import main, create_connection_pool, mysql_connection_test, create_schema, create_test_table
-from src.config import get_database_config
+from src.config import get_database_config, get_service_config
+from src.api import app
 
 
 class TestDatabaseOperations(unittest.TestCase):
@@ -91,7 +92,7 @@ class TestMain(unittest.TestCase):
         main()
         output = mock_stdout.getvalue()
         self.assertIn("开始 MySQL 连接池测试", output)
-        self.assertIn("所有步骤完成成功", output)
+        self.assertIn("数据库初始化完成", output)
 
     @patch('src.main.create_connection_pool', side_effect=Exception("连接失败"))
     @patch('sys.stdout', new_callable=StringIO)

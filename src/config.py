@@ -38,6 +38,11 @@ def get_database_config():
     config = load_config()
     return config['database']
 
+def get_service_config():
+    """获取服务配置"""
+    config = load_config()
+    return config.get('service', {})
+
 
 if __name__ == "__main__":
     # 测试配置加载

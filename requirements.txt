@@ -1,6 +1,8 @@
 # Runtime dependencies
 mysql-connector-python==8.0.33
 pyyaml==6.0
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
 
 # 安装开发依赖：
 # pip install -e .[dev]

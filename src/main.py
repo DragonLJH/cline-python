@@ -97,7 +97,7 @@ def create_test_table(connection_pool):
         raise
 
 def main():
-    """主函数"""
+    """主函数 - MySQL 数据库初始化"""
     print("开始 MySQL 连接池测试和数据库初始化...")
 
     try:
@@ -114,10 +114,23 @@ def main():
         # 4. 创建测试表
         create_test_table(pool)
 
-        print("\n✅ 所有步骤完成成功!")
+        print("\n✅ 数据库初始化完成!")
 
     except Exception as e:
         print(f"\n❌ 执行失败: {e}")
 
+def serve():
+    """启动 API 服务"""
+    try:
+        from .api import start_server
+        print("启动 API 服务...")
+        start_server()
+    except Exception as e:
+        print(f"启动服务失败: {e}")
+
 if __name__ == "__main__":
-    main()
+    import sys
+    if len(sys.argv) > 1 and sys.argv[1] == "serve":
+        serve()
+    else:
+        main()

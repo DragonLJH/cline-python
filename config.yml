@@ -4,6 +4,11 @@ database:
   user: root
   password: ""
   unix_socket: "/Users/longjinhuang/mysql_3307_data/mysql.sock"
-  database: information_schema
+  database: tools
   pool_name: mypool
   pool_size: 5
+
+service:
+  host: "0.0.0.0"
+  port: 8000
+  debug: false

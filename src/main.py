@@ -96,6 +96,56 @@ def create_test_table(connection_pool):
         print(f"✗ 创建测试表失败: {e}")
         raise
 
+def create_bpmn_tables(connection_pool):
+    """创建 BPMN 配置相关表"""
+    try:
+        connection = connection_pool.get_connection()
+        cursor = connection.cursor()
+
+        # 读取 SQL 文件
+        sql_file_path = os.path.join(os.path.dirname(__file__), '..', 'create_bpmn_tables.sql')
+        if not os.path.exists(sql_file_path):
+            print(f"✗ SQL 文件不存在: {sql_file_path}")
+            return False
+
+        print("正在创建 BPMN 配置表...")
+        with open(sql_file_path, 'r', encoding='utf-8') as file:
+            sql_content = file.read()
+
+        # 分割 SQL 语句并执行
+        sql_statements = []
+        current_statement = []
+
+        for line in sql_content.split('\n'):
+            line = line.strip()
+            if line and not line.startswith('--') and not line.startswith('/*') and not line.startswith('*/'):
+                current_statement.append(line)
+                if line.endswith(';'):
+                    sql_statements.append(' '.join(current_statement))
+                    current_statement = []
+
+        # 执行每个 SQL 语句
+        success_count = 0
+        for statement in sql_statements:
+            if statement.strip():
+                try:
+                    cursor.execute(statement)
+                    success_count += 1
+                except Error as e:
+                    if "already exists" not in str(e).lower():
+                        print(f"执行 SQL 失败: {e}")
+                        print(f"SQL: {statement[:100]}...")
+                        continue
+
+        print(f"✓ BPMN 配置表创建完成，执行了 {success_count} 条 SQL 语句")
+        cursor.close()
+        connection.close()
+        return True
+
+    except Exception as e:
+        print(f"✗ 创建 BPMN 配置表失败: {e}")
+        return False
+
 def main():
     """主函数 - MySQL 数据库初始化"""
     print("开始 MySQL 连接池测试和数据库初始化...")
@@ -113,6 +163,10 @@ def main():
 
         # 4. 创建测试表
         create_test_table(pool)
+
+        # 5. 创建 BPMN 表
+        if not create_bpmn_tables(pool):
+            print("⚠️  BPMN 表创建失败，请检查 SQL 文件")
 
         print("\n✅ 数据库初始化完成!")
 

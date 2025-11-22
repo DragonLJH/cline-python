@@ -4,5 +4,8 @@ pyyaml==6.0
 fastapi==0.104.1
 uvicorn[standard]==0.24.0
 
+# Testing dependencies
+httpx==0.25.2
+
 # 安装开发依赖：
 # pip install -e .[dev]

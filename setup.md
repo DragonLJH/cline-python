@@ -1,73 +1,49 @@
-# Python项目脚手架搭建步骤
+# 项目环境配置指南
 
-## 项目概述
-初始化 `cline-python` Python项目，包含完整的脚手架结构。
+## 环境要求
 
-## 搭建步骤
+- Python >= 3.8
+- MySQL >= 8.0
 
-### 1. 初始化Git仓库
+## 快速开始
+
+### 1. 克隆项目
 ```bash
-git init
+git clone https://github.com/yourusername/cline-python.git
+cd cline-python
 ```
 
-### 2. 创建.gitignore文件
-创建包含Python常用忽略文件的.gitignore
-
-### 3. 设置Python虚拟环境
+### 2. 创建虚拟环境
 ```bash
-python -m venv venv
-echo "venv/" >> .gitignore
-```
-
-### 4. 创建项目结构
-创建以下目录结构：
-```
-cline-python/
-├── src/
-├── tests/
-├── docs/
-└── requirements.txt, pyproject.toml, README.md 等
-```
-
-### 5. 创建核心Python文件
-- src/__init__.py
-- src/main.py
-- tests/__init__.py
-- tests/test_main.py
-
-### 6. 配置项目文件
-- pyproject.toml：项目配置和依赖
-- requirements.txt：运行时依赖
-- README.md：项目说明
-
-### 7. 安装开发依赖
-```bash
+python3 -m venv venv
 source venv/bin/activate  # Linux/Mac
-pip install --upgrade pip
-pip install black pytest ruff
+# 或在 Windows: venv\Scripts\activate
 ```
 
-### 8. 创建示例代码和测试
-
-### 9. 初始化提交
+### 3. 安装依赖
 ```bash
-git add .
-git commit -m "Initial project setup"
+pip install -e .[dev]
 ```
 
-## 当前状态
-<!-- 此处将记录执行进度 -->
+### 4. 配置MySQL数据库
+参考 `setup_mysql_connection.md` 配置数据库连接
 
-已完成：
-- [x] 执行上述所有步骤
-- [x] 初始化Git仓库
-- [x] 创建.gitignore文件
-- [x] 设置Python虚拟环境
-- [x] 创建项目结构文件夹（src/, tests/, docs/）
-- [x] 创建核心Python文件（main.py, __init__.py等）
-- [x] 配置pyproject.toml（项目配置和依赖）
-- [x] 配置requirements.txt（依赖文件）
-- [x] 创建README.md（项目说明文档）
-- [x] 激活虚拟环境并安装开发依赖（pytest, black, ruff）
-- [x] 创建示例代码和测试（测试通过）
-- [x] 初始化Git提交（等待执行）
+### 5. 创建数据库表
+```bash
+mysql -u root -P 3307 -S /path/to/mysql.sock < create_bpmn_tables.sql
+mysql -u root -P 3307 -S /path/to/mysql.sock < create_missing_tables.sql
+```
+
+### 6. 导入数据
+```bash
+python src/bpmn_data_import.py
+```
+
+### 7. 启动服务
+```bash
+python src/main.py serve
+```
+
+### API文档
+- Web 界面: http://localhost:8000/docs
+- 健康检查: http://localhost:8000/health

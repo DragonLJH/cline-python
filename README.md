@@ -1,19 +1,20 @@
-# Cline Python
+# FastAPI BPMN 配置管理系统
 
 [![Build Status](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/yourusername/cline-python/actions)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.104+-blue)](https://fastapi.tiangolo.com/)
 
-一个示例Python项目，演示了现代Python项目的标准结构和最佳实践。
+基于 FastAPI 和 MySQL 的 BPMN 配置管理系统，支持动态管理和版本控制。
 
 ## 特性
 
-- 📦 使用 `pyproject.toml` 进行现代打包配置
-- 🧪 完整的测试套件 (pytest)
-- 🎨 代码格式化 (Black)
-- 🔍 代码检查 (Ruff)
-- 🏗️ 标准化项目结构
-- 📖 完整文档
+- 🚀 **FastAPI 框架**: 现代化、高性能的异步 Web 服务
+- 🎨 **BPMN 配置管理**: 完整的业务流程模型配置支持
+- 🗄️ **MySQL 数据库**: 关系型数据存储和版本控制
+- 🔄 **动态配置**: 从静态JSON转换到数据库驱动的动态配置
+- � **API 管理**: 60+ 个 RESTful API 端点
+- 🔍 **配置重组**: 智能的数据结构重建和验证
 
 ## 安装
 
@@ -84,16 +85,25 @@ ruff check --fix src/ tests/
 cline-python/
 ├── src/                    # 源代码目录
 │   ├── __init__.py        # 包初始化
-│   └── main.py            # 主入口文件
+│   ├── main.py            # 主程序入口
+│   ├── config.py          # 配置文件加载
+│   ├── service.py         # 数据库服务层
+│   ├── api.py             # FastAPI路由定义
+│   └── bpmn_crud.py       # BPMN配置CRUD操作
+├── config/                 # 配置目录
+│   └── bpmn.json           # BPMN配置文件
 ├── tests/                  # 测试目录
 │   ├── __init__.py        # 测试包初始化
 │   └── test_main.py       # 主模块测试
-├── docs/                   # 文档目录
-├── .gitignore             # Git 忽略文件
+├── create_bpmn_tables.sql  # BPMN表创建SQL
+├── create_missing_tables.sql # 补充表创建SQL
+├── src/bpmn_data_import.py # 数据导入脚本
+├── bpmn_db_setup_guide.md # 数据库配置指南
+├── fastapi_service_guide.md # API服务指南
+├── .gitignore             # Git忽略文件
 ├── pyproject.toml         # 项目配置
 ├── requirements.txt       # 依赖文件
-├── README.md              # 项目说明
-└── setup.md               # 搭建指南
+└── README.md              # 项目说明
 ```
 
 ## 贡献

@@ -4,6 +4,7 @@
 
 import yaml
 import os
+import platform
 
 
 def load_config(config_path=None):
@@ -36,7 +37,28 @@ def load_config(config_path=None):
 def get_database_config():
     """获取数据库配置"""
     config = load_config()
-    return config['database']
+    db_config = config['database'].copy()
+
+    # 根据操作系统处理unix_socket配置
+    system = platform.system().lower()
+    if system != 'darwin':  # macOS
+        # 在非macOS系统上移除unix_socket配置
+        db_config.pop('unix_socket', None)
+
+    return db_config
+
+def get_myapp_database_config():
+    """获取myapp数据库配置"""
+    config = load_config()
+    db_config = config['myapp_database'].copy()
+
+    # 根据操作系统处理unix_socket配置
+    system = platform.system().lower()
+    if system != 'darwin':  # macOS
+        # 在非macOS系统上移除unix_socket配置
+        db_config.pop('unix_socket', None)
+
+    return db_config
 
 def get_service_config():
     """获取服务配置"""

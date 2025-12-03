@@ -2,10 +2,19 @@ database:
   host: localhost
   port: 3307
   user: root
-  password: ""
+  password: long1234
   unix_socket: "/Users/longjinhuang/mysql_3307_data/mysql.sock"
   database: tools
   pool_name: mypool
+  pool_size: 5
+
+myapp_database:
+  host: localhost
+  port: 3307
+  user: root
+  password: long1234
+  database: myapp
+  pool_name: myapp_pool
   pool_size: 5
 
 service:

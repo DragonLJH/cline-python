@@ -30,7 +30,7 @@ from .models import (
 
 # 创建路由器
 router = APIRouter(
-    prefix="/api/myapp",
+    prefix="/myapp-api/myapp",
     tags=["myapp"],
     responses={404: {"description": "Not found"}},
 )

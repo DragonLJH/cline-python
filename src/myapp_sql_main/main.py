@@ -168,6 +168,7 @@ def start_myapp_server():
     """启动MyApp API服务"""
     try:
         from fastapi import FastAPI
+        from fastapi.middleware.cors import CORSMiddleware
         import uvicorn
 
         # 创建独立的MyApp应用
@@ -177,6 +178,15 @@ def start_myapp_server():
             version="1.0.0",
             docs_url="/docs",
             openapi_url="/openapi.json"
+        )
+
+        # 配置CORS跨域
+        app.add_middleware(
+            CORSMiddleware,
+            allow_origins=["*"],  # 生产环境中应该设置具体的域名
+            allow_credentials=True,
+            allow_methods=["*"],
+            allow_headers=["*"],
         )
 
         # 导入MyApp路由
@@ -194,6 +204,7 @@ def start_myapp_server():
         print(f"🚀 启动 MyApp API 服务于 http://{host}:{port}")
         print("📚 MyApp API文档: http://localhost:8000/docs")
         print("🔍 MyApp健康检查: http://localhost:8000/api/myapp/health")
+        print("🌐 CORS跨域支持已启用")
 
         uvicorn.run(
             app,  # 直接运行MyApp应用
